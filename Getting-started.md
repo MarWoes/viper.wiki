@@ -46,4 +46,35 @@ To start VIPER, execute
 
 `java -jar VIPER.jar`
 
-If there is no `Xvfb` installaltion, this will open an IGV window to visualize variants. This window must not be closed as VIPER is using it for visualization purposes. Once IGV and VIPER have sucessfully started, you can open the web interface by accessing [http://localhost:8090](http://localhost:8090).
+If there is no `Xvfb` installation, this will open an IGV window to visualize variants. This window must not be closed as VIPER is using it for visualization purposes. Once IGV and VIPER are successfully started, you can open the web interface by accessing [http://localhost:8090](http://localhost:8090).
+
+## Using VIPER
+
+VIPER eases manual inspection of variant calls to decide which calls are true and which are false positives. This decision making process is mainly performed using the *Inspector* page. The *Filtering* page offers a variant table overview and means to filter calls based on the information supplied in the input analysis file. The *Export* page enables exporting calls as `.csv` or `.xlsx` files.
+
+### Inspector
+
+The Inspector page shows a single variant call at a time with each call possibly sharing multiple similar calls from the input that were grouped together by VIPER. IGV images are precomputed for the next variants to minimize waiting time and displayed for each breakpoint region. Based on these images and the raw call data experts can mark each variant as *approved*, *discard*, or leave the decision open with *maybe*. Don't forget to save your progress every now and then!
+
+### Filtering
+
+This page shows all variants in a table, allowing to gain a quick overlook at the variants from the input file. Hyperlinks are provided to open every variant in the inspector.
+
+Below the table filters are provided to quickly limit the number of variant calls to inspect. Each filter corresponds to a column of the variant table. Filters may be targeted at numerical or character values, depending on the values found in the columns. 
+
+Numerical filters consist of a range slider where the target interval can simply be chosen. `NA` values are also considered numerical and may be filtered out using the provided checkboxes. Character filters may be configured using the dropdown and search list provided. Empty character filters consider every variant passing. However, for performance reasons, only up to 50 entries are displayed in the dropdown list, so using the search function is advised.
+
+If a single cell has multiple values, a filter considers the variant passing if any of the values passes the filter.
+
+To speed up decision making for variant calls matching arbitrary filtering criteria, it is also possible to set a decision for all variants passing the current filters.
+
+#### Example
+
+We assume any tool (e.g. Socrates) yields calls confidently enough to blindly approve all calls by this tool. In a first step, the tool column filter is set to the tool's name. Then all variants by this tool calls are approved using the controls below the table. By resetting the filters and setting the `viperDecision` column filter to `NA`, only those variants without the previously approved calls are left for inspection using the *Inspector*. Once all variants have been inspected, progress is saved and calls are exported.
+
+### Export
+
+The *Export* page allows downloading variants in .csv and .xlsx format. Either all variants or those passing the current filters may be exported.
+
+## Improving VIPER
+You encountered any errors or have ideas that might improve VIPER? Feel free to open an [issue](https://github.com/MarWoes/viper/issues) or write me an e-mail: [mar.w@wwu.de](mailto:mar.w@wwu.de)
