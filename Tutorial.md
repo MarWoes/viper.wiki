@@ -1,4 +1,4 @@
-# Getting started
+# VIPER tutorial
 
 This tutorial shows you how to use VIPER for some example .bam files and variant calls.
 
