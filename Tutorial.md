@@ -76,5 +76,23 @@ We assume any tool (e.g. Socrates) yields calls confidently enough to blindly ap
 
 The *Export* page allows downloading variants in .csv and .xlsx format. Either all variants or those passing the current filters may be exported.
 
-## Improving VIPER
-You encountered any errors or have ideas that might improve VIPER? Feel free to open an [issue](https://github.com/MarWoes/viper/issues) or write me an e-mail: [mar.w@wwu.de](mailto:mar.w@wwu.de)
+## Advanced usage
+
+### Partner visualization
+VIPER also supports usage of ''partnering'' information such as control-tumor pairs or trios. To enable visualization of ''partners'' you have to provide a file containing the partnering information and setting the `partnerFile` attribute appropriately in the `config.json`. You may set the `partnerDelimiter` configuration parameter if necessary.  
+
+Examples for partnering files:
+
+#### Control-tumor pairs (with tumor samples T1/T2 and control samples C1/C2)
+```
+T1,T2
+C1,C2
+```
+
+#### Trios (with father, mother and child samples F1/F2, M1/M2, C1/C2)
+```
+F1,M1,C1
+F2,M2,C2
+```
+### Improve visualization speed
+VIPER uses the IGV `hg19` reference genome. This does not require explicit download of a reference for visualization but has the disadvantage that it might be slower than using a `.fasta` file. Setting VIPER's `fastaRef` configuration parameter to a local `.fasta` file might significantly increase visualization speed as a result.
