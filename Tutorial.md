@@ -85,8 +85,8 @@ Examples for partnering files:
 
 #### Control-tumor pairs (with tumor samples T1/T2 and control samples C1/C2)
 ```
-T1,T2
-C1,C2
+T1,C1
+T2,C2
 ```
 
 #### Trios (with father, mother and child samples F1/F2, M1/M2, C1/C2)
